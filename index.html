@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Future Husband 💌</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* SLIDES */
+.slide {
+  display: none;
+  height: 100vh;
+  width: 100%;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: bgChange 6s infinite alternate;
+}
+
+.active {
+  display: flex;
+}
+
+/* LIVE COLOR ANIMATION */
+@keyframes bgChange {
+  0% {background: linear-gradient(45deg, #ff0000, #000000);}
+  25% {background: linear-gradient(45deg, #ff4d6d, #1a1a1a);}
+  50% {background: linear-gradient(45deg, #ff1a75, #330000);}
+  75% {background: linear-gradient(45deg, #ff0066, #000000);}
+  100% {background: linear-gradient(45deg, #ff0000, #1a0000);}
+}
+
+/* TEXT */
+h1 {
+  font-size: 40px;
+}
+
+p {
+  font-size: 20px;
+  max-width: 600px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: white;
+  color: black;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* ROSE RAIN */
+.rose {
+  position: fixed;
+  top: -50px;
+  color: pink;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SLIDES -->
+<div class="slide active">
+  <h1>Hey Future Husband 💖</h1>
+  <p>I don't know who you are... but I miss you every day 🥺</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>Somewhere...</h1>
+  <p>You are living your life... and I am waiting for you 💫</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>I Wonder...</h1>
+  <p>Do you ever feel something missing like I do? 💭</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>One Day...</h1>
+  <p>We will meet unexpectedly... and everything will make sense 💞</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>Your Smile 😊</h1>
+  <p>I haven't seen it yet... but I know I'll fall for it 💘</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>Late Night Talks 🌙</h1>
+  <p>We will talk for hours and never get tired 💬</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>Fights & Love ❤️</h1>
+  <p>We will fight... but never leave each other 🤞</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>My Safe Place 🫶</h1>
+  <p>You will be my home, my comfort, my everything 🏡</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>Until Then...</h1>
+  <p>I will keep loving you silently from afar 💌</p>
+  <button onclick="nextSlide()">Next ➤</button>
+</div>
+
+<div class="slide">
+  <h1>I Love You 💍</h1>
+  <p>Even before meeting you... I already do 💖</p>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function nextSlide() {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}
+
+/* AUTO SLIDE CHANGE */
+setInterval(nextSlide, 5000);
+
+/* ROSE RAIN */
+function createRose() {
+  let rose = document.createElement("div");
+  rose.classList.add("rose");
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(rose);
+
+  setTimeout(() => {
+    rose.remove();
+  }, 5000);
+}
+
+setInterval(createRose, 300);
+</script>
+
+</body>
+</html>
